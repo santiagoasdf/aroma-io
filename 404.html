@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aroma.io · Página no encontrada</title>
+  <meta name="robots" content="noindex, nofollow">
+  <style>
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; text-align: center; padding: 24px;
+           background: #faf6e8; color: #2f4a3a; font-family: Georgia, "Times New Roman", serif; }
+    h1 { font-size: clamp(28px, 8vw, 44px); margin: 0 0 8px; }
+    p { margin: 0 0 22px; color: #6f6f78; font-family: system-ui, sans-serif; }
+    a { display: inline-block; padding: 12px 22px; border-radius: 999px; background: #1f9d55; color: #fff; text-decoration: none; font: 700 14px system-ui, sans-serif; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Aroma.io</h1>
+    <p>No encontramos esa página.</p>
+    <a id="volver" href="./">Ver la lista de precios</a>
+  </main>
+  <script>
+    // Esta página se sirve desde cualquier ruta, así que el enlace se calcula con la ubicación actual.
+    // En un sitio de proyecto de GitHub Pages (usuario.github.io/repo/) vuelve a /repo/.
+    (function () {
+      var seg = location.pathname.split('/')[1];
+      var base = (/\.github\.io$/.test(location.hostname) && seg) ? '/' + seg + '/' : '/';
+      document.getElementById('volver').href = base;
+    })();
+  </script>
+</body>
+</html>
