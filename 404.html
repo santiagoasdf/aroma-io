@@ -6,11 +6,15 @@
   <title>Aroma.io · Página no encontrada</title>
   <meta name="robots" content="noindex, nofollow">
   <style>
-    body { margin: 0; min-height: 100vh; display: grid; place-items: center; text-align: center; padding: 24px;
-           background: #faf6e8; color: #2f4a3a; font-family: Georgia, "Times New Roman", serif; }
-    h1 { font-size: clamp(28px, 8vw, 44px); margin: 0 0 8px; }
-    p { margin: 0 0 22px; color: #6f6f78; font-family: system-ui, sans-serif; }
-    a { display: inline-block; padding: 12px 22px; border-radius: 999px; background: #1f9d55; color: #fff; text-decoration: none; font: 700 14px system-ui, sans-serif; }
+    :root { --fondo: #1e3a2c; --tinta: #f3eee1; --tinta-2: #c9d3c4; --dorado: #d9b56c; --wa: #0f7a43;
+            --serif: Georgia, "Times New Roman", serif; --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    html, body { overflow-x: clip; }
+    body { margin: 0; min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; text-align: center; padding: 24px;
+           background: var(--fondo); color: var(--tinta); font-family: var(--serif); }
+    h1 { font-size: clamp(36px, 10vw, 64px); font-weight: 600; margin: 0 0 8px; color: var(--dorado); }
+    p { margin: 0 0 24px; color: var(--tinta-2); font-family: var(--sans); }
+    a { display: inline-flex; align-items: center; min-height: 46px; padding: 0 22px; border-radius: 10px; background: var(--wa); color: #fff; text-decoration: none; font: 700 15px var(--sans); }
+    a:focus-visible { outline: 3px solid var(--dorado); outline-offset: 3px; }
   </style>
 </head>
 <body>
