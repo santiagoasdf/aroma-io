@@ -8,7 +8,7 @@
   "price": 149100,
   "description": "Carolina Herrera - Good Girl Dazzling Eau de Parfum 80ml. Original.\nFloral oriental dulce: jazmín, almendra, haba tonka y cacao. Ideal para la noche. Frasco stiletto violeta con brillos.\nNuevo, en caja.",
   "images": [
-   "img/carolina-herrera-good-girl-dazzling-edp/1.jpg"
+   "img/carolina-herrera-good-girl-dazzling-edp/0.jpg"
   ],
   "sizeMl": 80,
   "consultar": false
@@ -116,7 +116,7 @@
   "price": null,
   "description": "Jean Paul Gaultier - Classique Pride Edition Eau de Toilette 80ml. Original.\nEdición especial Pride del Classique: floral oriental con azahar y vainilla. Frasco de colección.\nNuevo, en caja.",
   "images": [
-   "img/jean-paul-gaultier-classique-pride-edt/1.jpg"
+   "img/jean-paul-gaultier-classique-pride-edt/0.jpg"
   ],
   "sizeMl": 80,
   "consultar": true
@@ -146,7 +146,7 @@
   "price": 120300,
   "description": "Nina Ricci - L'Air du Temps Atelier Anne Brun Eau de Parfum 50ml. Original.\nEdición de colección del clásico L'Air du Temps: floral especiado con clavel y rosa.\nNuevo, en caja.",
   "images": [
-   "img/nina-ricci-lair-du-temps-atelier-anne-brun-edp/1.jpg"
+   "img/nina-ricci-lair-du-temps-atelier-anne-brun-edp/0.jpg"
   ],
   "sizeMl": 50,
   "consultar": false
@@ -160,7 +160,7 @@
   "price": 88700,
   "description": "Nina Ricci - Nina Precious Gold Eau de Parfum 50ml. Original.\nEdición especial de la línea Nina, frasco dorado con moño negro. Frutal gourmand.\nNuevo, en caja.",
   "images": [
-   "img/nina-ricci-nina-precious-gold-edp/1.jpg"
+   "img/nina-ricci-nina-precious-gold-edp/0.jpg"
   ],
   "sizeMl": 50,
   "consultar": false
@@ -205,7 +205,7 @@
   "description": "Nina Ricci - Nina Fleur Eau de Toilette 80ml. Original.\nFloral frutal fresco y luminoso, manzanita rosa con flores.\nNuevo, en caja.",
   "images": [
    "img/nina-ricci-nina-fleur-edt/1.jpg",
-   "img/nina-ricci-nina-fleur-edt/2.jpg"
+   "img/nina-ricci-nina-fleur-edt/0.jpg"
   ],
   "sizeMl": 80,
   "consultar": false
@@ -236,7 +236,7 @@
   "description": "Rabanne - Lady Million Fabulous Eau de Parfum 80ml. Original.\nOriental floral intenso, más cálido que el Lady Million clásico. Ideal para la noche.\nNuevo, en caja.",
   "images": [
    "img/rabanne-lady-million-fabulous-edp/1.jpg",
-   "img/rabanne-lady-million-fabulous-edp/2.jpg"
+   "img/rabanne-lady-million-fabulous-edp/0.jpg"
   ],
   "sizeMl": 80,
   "consultar": false
@@ -266,7 +266,7 @@
   "price": 155000,
   "description": "Carolina Herrera - 212 VIP Rosé I Love NY Eau de Parfum 80ml. Original.\nEdición limitada I Love NY del 212 VIP Rosé: frutal espumante y alegre.\nNuevo, en caja.",
   "images": [
-   "img/carolina-herrera-212-vip-rose-i-love-ny-edp/1.jpg"
+   "img/carolina-herrera-212-vip-rose-i-love-ny-edp/0.jpg"
   ],
   "sizeMl": 80,
   "consultar": false
@@ -295,7 +295,7 @@
   "price": 159300,
   "description": "Carolina Herrera - Bad Boy Dazzling Eau de Parfum 100ml. Original.\nEdición Dazzling del Bad Boy: aromático especiado y amaderado con pimienta y cacao. Frasco rayo violeta.\nNuevo, en caja.",
   "images": [
-   "img/carolina-herrera-bad-boy-dazzling-edp/1.jpg"
+   "img/carolina-herrera-bad-boy-dazzling-edp/0.jpg"
   ],
   "sizeMl": 100,
   "consultar": false
@@ -371,7 +371,7 @@
   "price": 104000,
   "description": "Carolina Herrera - 212 Men NYC MTV Edition Eau de Toilette 100ml. Original.\nEdición especial MTV del 212 Men: aromático verde, fresco y urbano.\nNuevo, en caja.",
   "images": [
-   "img/carolina-herrera-212-men-mtv-edt/1.jpg"
+   "img/carolina-herrera-212-men-mtv-edt/0.jpg"
   ],
   "sizeMl": 100,
   "consultar": false
@@ -385,7 +385,7 @@
   "price": 127200,
   "description": "Carolina Herrera - 212 VIP Black MTV Edition Eau de Toilette 100ml. Original.\nEdición MTV del 212 VIP Black: aromático con absenta, lavanda y vainilla negra.\nNuevo, en caja.",
   "images": [
-   "img/carolina-herrera-212-vip-black-mtv-edt/1.jpg"
+   "img/carolina-herrera-212-vip-black-mtv-edt/0.jpg"
   ],
   "sizeMl": 100,
   "consultar": false
@@ -399,7 +399,7 @@
   "price": 127200,
   "description": "Carolina Herrera - 212 Men Heroes MTV Edition Eau de Toilette 90ml. Original.\nEdición MTV del 212 Heroes: fresco, frutal y aromático, frasco skate.\nNuevo, en caja.",
   "images": [
-   "img/carolina-herrera-212-heroes-mtv-edt/1.jpg"
+   "img/carolina-herrera-212-heroes-mtv-edt/0.jpg"
   ],
   "sizeMl": 90,
   "consultar": false
@@ -554,7 +554,7 @@
   "price": 166300,
   "description": "Rabanne - Olympéa Blossom Eau de Parfum 80ml. Original.\nFloral frutal suave y luminoso dentro de la línea Olympéa.\nNuevo, en caja.",
   "images": [
-   "img/rabanne-olympea-blossom-edp/1.jpg"
+   "img/rabanne-olympea-blossom-edp/0.jpg"
   ],
   "sizeMl": 80,
   "consultar": false
