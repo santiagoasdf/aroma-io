@@ -32,6 +32,8 @@
       /* Vista: sin hash (o #inicio) se ve la home; #catalogo, #todo o una sección (#mujer, #hombre…) abren el catálogo. */
       var h = location.hash.replace(/^#/, '');
       document.documentElement.setAttribute('data-vista', (!h || h === 'inicio') ? 'inicio' : 'catalogo');
+      /* Al abrir con un ancla, el salto inicial es instantáneo (sin animar desde arriba); js/tienda.js lo acomoda. */
+      if (h) document.documentElement.classList.add('salto-inicial');
     })();
   </script>
   <link rel="stylesheet" href="css/styles.css">

@@ -158,6 +158,7 @@ html {
   -webkit-text-size-adjust: 100%;
   color-scheme: light;
 }
+html.salto-inicial { scroll-behavior: auto; }
 [data-tema="b"] { color-scheme: dark; }
 body {
   overflow-x: clip;
@@ -610,25 +611,38 @@ input, select { font: inherit; }
   overflow: hidden;
   box-shadow: var(--sombra);
 }
+/* Los slides se apilan en la misma celda y cambian con un fundido en el lugar: nunca hay dos
+   slides lado a lado, así que ni en reposo ni a mitad de un pase se asoma el borde del vecino. */
 .carrusel__pista {
-  display: flex;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  overscroll-behavior-x: contain;
-  scrollbar-width: none;
-  touch-action: pan-x pan-y;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  overflow: hidden;
+  touch-action: pan-y;
 }
-.carrusel__pista::-webkit-scrollbar { display: none; }
 .slide {
   position: relative;
-  flex: 0 0 100%;
+  grid-area: 1 / 1;
   min-width: 0;
-  scroll-snap-align: start;
-  scroll-snap-stop: always;
   display: grid;
   grid-template-rows: auto 1fr;
   padding: 12px 12px 0;
+  opacity: 0;
+  visibility: hidden;
+  /* El que sale queda debajo, entero, hasta que el que entra terminó de aparecer encima:
+     el recuadro blanco de la foto no titila y solo sus textos se apagan. */
+  transition: opacity 0s linear .5s, transform .45s cubic-bezier(.16, 1, .3, 1), visibility 0s linear .5s;
 }
+.slide.is-activo {
+  z-index: 1;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity .45s ease, transform .45s cubic-bezier(.16, 1, .3, 1), visibility 0s;
+}
+.slide__info { transition: opacity .18s ease; }
+.slide:not(.is-activo) .slide__info { opacity: 0; }
+.slide.is-activo .slide__info { transition: opacity .3s ease .15s; }
+.carrusel.is-arrastrando .slide { transition: none; }
+.carrusel.is-arrastrando .slide:not(.is-activo) { opacity: 0; visibility: hidden; }
 .slide__foto {
   aspect-ratio: 16 / 10;
   background: var(--foto-fondo);
@@ -1051,4 +1065,6 @@ body.con-carrito .pie { padding-bottom: calc(112px + env(safe-area-inset-bottom)
   *, *::before, *::after { transition-duration: 0s !important; animation: none !important; }
   .prod:hover { transform: none; }
   .prod:hover .prod__foto img { transform: none; }
+  .slide, .slide__info { transition: none !important; }
+  .slide { transform: none !important; }
 }
