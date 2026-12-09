@@ -140,8 +140,47 @@
     </div>
   </dialog>
 
+  <dialog id="carrito" class="carrito" aria-labelledby="carrito-titulo">
+    <div class="carrito__marco">
+      <header class="carrito__cabecera">
+        <h2 id="carrito-titulo" class="carrito__titulo" tabindex="-1">Tu carrito <span id="carrito-cant" class="carrito__cant"></span></h2>
+        <form method="dialog">
+          <button class="detalle__cerrar" type="submit" aria-label="Cerrar carrito">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+          </button>
+        </form>
+      </header>
+      <div class="carrito__cuerpo">
+        <ul id="carrito-lista" class="carrito__lista"></ul>
+        <div id="carrito-vacio" class="carrito__vacio">
+          <p class="carrito__vacio-titulo">Tu carrito está vacío.</p>
+          <p>Elegí tus perfumes y tocá “Agregar”.</p>
+          <button id="carrito-seguir" class="btn btn--linea" type="button">Ver perfumes</button>
+        </div>
+      </div>
+      <footer id="carrito-pie" class="carrito__pie" hidden>
+        <p class="carrito__total"><span>Total</span> <strong id="carrito-total">$ 0</strong></p>
+        <p class="carrito__nota">Coordinamos el envío por WhatsApp.</p>
+        <a id="carrito-finalizar" class="btn btn--wa btn--grande" href="#" target="_blank" rel="noopener">
+          <svg class="icono-wa" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.04 2C6.58 2 2.130 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.23 8.23 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24s8.24 3.7 8.24 8.24-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.15.16-.29.18-.54.06-.25-.12-1.05-.39-1.990-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.13-.15.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.230 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28z"/></svg>
+          <span>Finalizar por WhatsApp</span><span class="oculto"> (abre WhatsApp con el pedido)</span>
+        </a>
+        <button id="carrito-vaciar" class="btn-texto carrito__vaciar" type="button">Vaciar carrito</button>
+      </footer>
+    </div>
+  </dialog>
+
+  <div id="barra-carrito" class="barra-carrito" hidden>
+    <button type="button" class="barra-carrito__btn" aria-haspopup="dialog">
+      <span class="barra-carrito__ver">Ver carrito</span>
+      <span class="barra-carrito__cant"></span>
+      <span class="barra-carrito__total"></span>
+    </button>
+  </div>
+
   <script src="js/config.js"></script>
   <script src="js/tienda.js"></script>
   <script src="js/modal.js"></script>
+  <script src="js/carrito.js"></script>
 </body>
 </html>
