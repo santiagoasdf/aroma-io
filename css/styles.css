@@ -293,6 +293,22 @@ input, select { font: inherit; }
 .barra__acciones { flex: 0 0 auto; padding-right: var(--margen); }
 .barra__acciones:empty { display: none; }
 
+/* Celular: las cinco pestañas envuelven en dos filas, todas visibles y sin quedar
+   debajo del botón del carrito (que queda a la derecha, arriba). */
+@media (max-width: 699px) {
+  :root { --nav-h: 94px; }
+  .barra__in { height: auto; min-height: var(--nav-h); align-items: flex-start; padding-top: 8px; padding-bottom: 8px; }
+  .secciones {
+    flex-wrap: wrap; gap: 6px;
+    height: auto;
+    overflow: visible;
+    padding-right: 0;
+    -webkit-mask-image: none; mask-image: none;
+  }
+  .seccion-btn { min-height: 36px; padding: 0 10px; font-size: 13.5px; gap: 5px; }
+  .seccion-btn__cant { font-size: 11.5px; }
+}
+
 /* ---------- Filtros ---------- */
 .filtros__in {
   display: grid;
