@@ -17,6 +17,8 @@
   // Marcas que se reconocen al principio del nombre. Si no hay coincidencia, no se afirma ninguna marca.
   var MARCAS = ['Carolina Herrera', 'Jean Paul Gaultier', 'Nina Ricci', 'Paco Rabanne', 'Rabanne',
     'Victoria\'s Secret', 'Lattafa', 'Rasasi', 'Armaf', 'Afnan'];
+  // Prefijos que se muestran bajo otra marca (la casa hoy se llama solo "Rabanne").
+  var ALIAS_MARCA = { 'Paco Rabanne': 'Rabanne' };
 
   // ---------- Utilidades ----------
   function ars(n) {
@@ -82,12 +84,12 @@
     return null;
   }
   function preparar(p, i) {
-    var marca = null;
+    var marca = null, prefijo = '';
     for (var k = 0; k < MARCAS.length; k++) {
-      if (p.name.indexOf(MARCAS[k] + ' ') === 0) { marca = MARCAS[k]; break; }
+      if (p.name.indexOf(MARCAS[k] + ' ') === 0) { prefijo = MARCAS[k]; marca = ALIAS_MARCA[prefijo] || prefijo; break; }
     }
     var seccion = p.section === 'designer' ? p.gender : p.section;
-    var corto = marca ? p.name.slice(marca.length + 1) : '';
+    var corto = marca ? p.name.slice(prefijo.length + 1) : '';
     // "Carolina Herrera (clásico)": el nombre es la marca misma, se deja completo.
     if (/^\(/.test(corto)) corto = p.name;
     return {
