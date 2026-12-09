@@ -198,6 +198,8 @@
 
   function abrir(desde) {
     origen = desde || document.activeElement;
+    clearTimeout(tAviso);
+    aviso.classList.remove('is-visible');
     pintar();
     A.abrirDialogo(dlg);
     $('carrito-titulo').focus();

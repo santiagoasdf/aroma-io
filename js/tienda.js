@@ -87,13 +87,16 @@
       if (p.name.indexOf(MARCAS[k] + ' ') === 0) { marca = MARCAS[k]; break; }
     }
     var seccion = p.section === 'designer' ? p.gender : p.section;
+    var corto = marca ? p.name.slice(marca.length + 1) : '';
+    // "Carolina Herrera (clásico)": el nombre es la marca misma, se deja completo.
+    if (/^\(/.test(corto)) corto = p.name;
     return {
       id: p.id,
       orden: i,
       seccion: seccion,
       marca: marca,
       // Sin marca reconocida se usa el título tal cual.
-      nombre: marca ? p.name.slice(marca.length + 1) : p.title,
+      nombre: marca ? corto : p.title,
       title: p.title,
       precio: (p.consultar || p.price == null) ? null : p.price,
       consultar: !!p.consultar || p.price == null,
