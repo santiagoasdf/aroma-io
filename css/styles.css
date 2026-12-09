@@ -559,6 +559,135 @@ input, select { font: inherit; }
   .pie { padding-left: var(--margen); padding-right: var(--margen); }
 }
 
+/* ---------- Detalle de producto (modal) ---------- */
+html.con-dialogo { overflow: hidden; }
+.detalle {
+  width: 100%; max-width: none;
+  height: 100%; max-height: none;
+  margin: 0; padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--tinta);
+  overflow: hidden;
+}
+.detalle::backdrop { background: rgba(12, 20, 15, .55); }
+.detalle__marco {
+  position: relative;
+  height: 100%;
+  background: var(--superficie);
+}
+.detalle__barra { position: absolute; top: 10px; right: 10px; z-index: 5; margin: 0; }
+.detalle__cerrar {
+  display: grid; place-items: center;
+  width: 44px; height: 44px;
+  border: 1px solid var(--linea);
+  border-radius: 999px;
+  background: var(--superficie);
+  color: var(--tinta);
+  box-shadow: var(--sombra);
+  cursor: pointer;
+}
+.detalle__cerrar:hover { border-color: var(--tinta-2); }
+.detalle__contenido { height: 100%; overflow-y: auto; overscroll-behavior: contain; }
+
+.galeria { position: relative; background: var(--foto-fondo); }
+.galeria > .sin-foto { height: min(52dvh, 110vw); }
+.galeria__pista {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+.galeria__pista::-webkit-scrollbar { display: none; }
+.galeria__pista:focus-visible { outline-offset: -3px; }
+.galeria__foto { flex: 0 0 100%; height: min(52dvh, 110vw); scroll-snap-align: start; padding: 12px; }
+.galeria__foto img { width: 100%; height: 100%; object-fit: contain; }
+.galeria__cuenta {
+  position: absolute; top: 16px; left: 14px; margin: 0;
+  padding: 3px 10px; border-radius: 999px;
+  background: rgba(22, 36, 28, .72); color: #fff;
+  font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums;
+}
+.galeria__flecha {
+  position: absolute; top: calc(min(52dvh, 110vw) / 2); transform: translateY(-50%);
+  display: grid; place-items: center;
+  width: 40px; height: 40px;
+  border: 1px solid var(--linea); border-radius: 999px;
+  background: var(--superficie); color: var(--tinta);
+  box-shadow: var(--sombra);
+  cursor: pointer;
+}
+.galeria__flecha--prev { left: 10px; }
+.galeria__flecha--next { right: 10px; }
+.galeria__flecha:disabled { opacity: .3; cursor: default; }
+.galeria__minis { display: flex; gap: 8px; padding: 4px 16px 12px; overflow-x: auto; scrollbar-width: none; }
+.galeria__mini {
+  flex: 0 0 auto;
+  width: 56px; height: 56px; padding: 3px;
+  border: 2px solid var(--linea); border-radius: 10px;
+  background: #fff;
+  cursor: pointer;
+}
+.galeria__mini img { width: 100%; height: 100%; object-fit: contain; }
+.galeria__mini[aria-current="true"] { border-color: var(--marca); }
+
+.detalle__info { padding: 18px var(--margen) 0; }
+.detalle__sup { display: flex; flex-wrap: wrap; gap: 4px 10px; margin: 0 0 6px; font-size: 13px; font-weight: 600; color: var(--tinta-2); }
+.detalle__marca { color: var(--acento); font-weight: 700; }
+.detalle__marca + .detalle__seccion::before { content: "·"; margin-right: 10px; color: var(--tinta-2); }
+.detalle__titulo { margin: 0; font-family: var(--f-titulo); font-size: 22px; font-weight: 700; line-height: 1.2; letter-spacing: -0.01em; overflow-wrap: break-word; padding-right: 8px; }
+.detalle__compra {
+  position: sticky; bottom: 0; z-index: 2;
+  display: flex; align-items: center; gap: 14px;
+  margin: 14px calc(var(--margen) * -1) 0;
+  padding: 12px var(--margen) calc(12px + env(safe-area-inset-bottom));
+  background: var(--superficie);
+  border-top: 1px solid var(--linea);
+}
+.detalle__precio { flex: 0 0 auto; margin: 0; font-size: 26px; font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.detalle__precio--consultar { font-size: 20px; font-weight: 700; letter-spacing: 0; color: var(--acento); }
+.detalle__compra .btn { flex: 1; width: auto; }
+.detalle__sub { margin: 22px 0 8px; font-size: 13px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--tinta-2); }
+.detalle__carac { margin: 0; border-top: 1px solid var(--linea); }
+.detalle__carac div { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--linea); }
+.detalle__carac dt { color: var(--tinta-2); font-size: 14px; }
+.detalle__carac dd { margin: 0; font-size: 15px; font-weight: 600; text-align: end; }
+.detalle__desc p { margin: 0 0 8px; font-size: 15px; line-height: 1.6; }
+.detalle__nota { margin: 18px 0 0; padding-bottom: 24px; font-size: 14px; color: var(--tinta-2); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .detalle[open] .detalle__marco { animation: subir .32s cubic-bezier(.16, 1, .3, 1) both; }
+  .detalle[open]::backdrop { animation: aparecer .25s ease both; }
+}
+@keyframes subir { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes aparecer { from { opacity: 0; } to { opacity: 1; } }
+
+@media (min-width: 900px) {
+  .detalle {
+    width: min(1040px, 92vw);
+    height: min(720px, 90vh);
+    margin: auto;
+    border-radius: 20px;
+    box-shadow: 0 24px 80px rgba(0, 0, 0, .3);
+  }
+  .detalle__marco { border-radius: 20px; overflow: hidden; }
+  .detalle__contenido { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); overflow: hidden; }
+  .galeria { display: flex; flex-direction: column; min-height: 0; border-right: 1px solid var(--linea); }
+  .galeria > .sin-foto { height: 100%; }
+  .galeria__pista { flex: 1; min-height: 0; }
+  .galeria__foto { height: 100%; padding: 28px; }
+  .galeria__flecha { top: 50%; }
+  .galeria__minis { padding: 0 20px 20px; justify-content: center; }
+  .detalle__info { overflow-y: auto; padding: 44px 36px 0; --margen: 36px; }
+  .detalle__titulo { font-size: 26px; padding-right: 40px; }
+  .detalle__compra { position: static; margin: 20px 0 0; padding: 0; border: 0; }
+  .detalle__precio { font-size: 30px; }
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes subir { from { transform: scale(.97); opacity: 0; } to { transform: none; opacity: 1; } }
+  }
+}
+
 /* ---------- Movimiento reducido ---------- */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

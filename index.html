@@ -129,7 +129,19 @@
     <p class="pie__chico">Los precios pueden cambiar sin previo aviso.</p>
   </footer>
 
+  <dialog id="detalle" class="detalle" aria-labelledby="detalle-titulo">
+    <div class="detalle__marco">
+      <form method="dialog" class="detalle__barra">
+        <button class="detalle__cerrar" type="submit" aria-label="Cerrar detalle">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+        </button>
+      </form>
+      <div id="detalle-contenido" class="detalle__contenido"></div>
+    </div>
+  </dialog>
+
   <script src="js/config.js"></script>
   <script src="js/tienda.js"></script>
+  <script src="js/modal.js"></script>
 </body>
 </html>
