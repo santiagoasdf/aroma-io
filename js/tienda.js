@@ -213,8 +213,10 @@
       b.appendChild(el('span', null, s.titulo));
       var n = s.id ? A.productos.filter(function (p) { return p.seccion === s.id; }).length : A.productos.length;
       b.appendChild(el('span', 'seccion-btn__cant', String(n)));
-      b.setAttribute('aria-pressed', s.id === estado.seccion ? 'true' : 'false');
+      b.setAttribute('aria-pressed', vistaActual === 'catalogo' && s.id === estado.seccion ? 'true' : 'false');
       b.addEventListener('click', function () {
+        // Desde la home, la pestaña lleva al catálogo (queda en el historial para volver con "atrás").
+        if (vistaActual === 'inicio') { location.hash = s.id || 'catalogo'; return; }
         estado.seccion = s.id;
         aplicar();
         guardarHash();
@@ -318,9 +320,7 @@
       grillas[s.id].sec.hidden = n === 0;
       grillas[s.id].cant.textContent = n + (n === 1 ? ' producto' : ' productos');
     });
-    [].forEach.call(document.querySelectorAll('.seccion-btn'), function (b) {
-      b.setAttribute('aria-pressed', b.dataset.seccion === estado.seccion ? 'true' : 'false');
-    });
+    marcarPestanas();
 
     var total = A.productos.length;
     var filtrosActivos = [estado.marca, estado.tamano, estado.precio].filter(Boolean).length;
@@ -345,9 +345,54 @@
   }
 
   function guardarHash() {
-    var h = estado.seccion ? '#' + estado.seccion : location.pathname + location.search;
+    // Sin sección se usa #catalogo (sin hash se ve la home).
+    var h = '#' + (estado.seccion || 'catalogo');
     try { history.replaceState(null, '', h); } catch (e) { /* file:// u otros */ }
   }
+
+  // ---------- Vistas: home (sin hash o #inicio) y catálogo (#catalogo, #todo o #seccion) ----------
+  var vistaActual = document.documentElement.getAttribute('data-vista') || 'inicio';
+  function leerHash() {
+    var h = '';
+    try { h = decodeURIComponent(location.hash.slice(1)); } catch (e) { h = location.hash.slice(1); }
+    if (!h || h === 'inicio') return { vista: 'inicio', seccion: '' };
+    var sec = SECCIONES.some(function (s) { return s.id === h; }) ? h : '';
+    return { vista: 'catalogo', seccion: sec };
+  }
+  // En la home ninguna pestaña queda marcada; en el catálogo, la de la sección elegida.
+  function marcarPestanas() {
+    [].forEach.call(document.querySelectorAll('.seccion-btn'), function (b) {
+      var on = vistaActual === 'catalogo' && b.dataset.seccion === estado.seccion;
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  function mostrarVista(v) {
+    vistaActual = v;
+    marcarPestanas();
+    document.documentElement.setAttribute('data-vista', v);
+    $('inicio').hidden = v !== 'inicio';
+    document.querySelector('.cuerpo').hidden = v !== 'catalogo';
+    document.querySelector('.saltar').setAttribute('href', v === 'inicio' ? '#inicio' : '#catalogo');
+    document.dispatchEvent(new CustomEvent('aroma:vista', { detail: { vista: v } }));
+  }
+  A.vista = function () { return vistaActual; };
+  function alCambiarHash() {
+    var r = leerHash();
+    var antes = vistaActual;
+    mostrarVista(r.vista);
+    if (r.vista === 'catalogo') {
+      if (A.listo) { estado.seccion = r.seccion; aplicar(); }
+      var destino = $('catalogo');
+      var top = destino.getBoundingClientRect().top + window.scrollY - document.querySelector('.barra').offsetHeight - 8;
+      window.scrollTo({ top: Math.max(0, top), behavior: 'instant' });
+      if (antes !== 'catalogo') destino.focus({ preventScroll: true });
+    } else {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      if (antes !== 'inicio') $('inicio').focus({ preventScroll: true });
+    }
+  }
+  mostrarVista(vistaActual);
+  window.addEventListener('hashchange', alCambiarHash);
 
   function controles() {
     var t;
@@ -390,8 +435,7 @@
         return SECCIONES.some(function (s) { return s.id === p.seccion; });
       });
       A.productos.forEach(function (p) { A.porId[p.id] = p; });
-      var h = decodeURIComponent(location.hash.slice(1));
-      if (SECCIONES.some(function (s) { return s.id === h; })) estado.seccion = h;
+      estado.seccion = leerHash().seccion;
       seccionesUI();
       catalogo();
       opcionesFiltros();
