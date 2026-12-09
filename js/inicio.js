@@ -1,6 +1,6 @@
 /* Home: carrusel "En vitrina" con fotos de productos del catálogo, accesos a secciones y botón de WhatsApp.
-   El carrusel desliza con el dedo (scroll-snap), tiene flechas, puntos y pase automático que se pausa
-   al interactuar. Con "reducir movimiento" no hay pase automático ni transiciones. */
+   El carrusel cambia de slide con un fundido en el lugar (se desliza con el dedo, tiene flechas, puntos y
+   pase automático que se pausa al interactuar). Con "reducir movimiento" no hay pase automático ni transiciones. */
 (function () {
   'use strict';
   var A = window.Aroma;
@@ -92,13 +92,11 @@
     return s;
   }
 
-  function ancho() { return Math.max(1, pista.clientWidth); }
-  function indiceScroll() { return Math.round(pista.scrollLeft / ancho()); }
-
   function marcar(i) {
     actual = i;
     slides.forEach(function (s, k) {
       var on = k === i;
+      s.classList.toggle('is-activo', on);
       s.setAttribute('aria-hidden', on ? 'false' : 'true');
       s.querySelector('.slide__abrir').tabIndex = on ? 0 : -1;
     });
@@ -109,7 +107,6 @@
     var n = slides.length;
     if (!n) return;
     i = ((i % n) + n) % n;
-    pista.scrollTo({ left: i * ancho(), behavior: reducido() ? 'auto' : 'smooth' });
     marcar(i);
     if (!auto) interaccion();
   }
@@ -179,15 +176,56 @@
     actualizar();
   });
 
-  // Deslizar con el dedo o la rueda: al terminar el scroll se marca el slide visible.
-  var tScroll;
-  pista.addEventListener('scroll', function () {
-    clearTimeout(tScroll);
-    tScroll = setTimeout(function () {
-      var i = indiceScroll();
-      if (i !== actual) marcar(i);
-    }, 80);
+  // Deslizar con el dedo: el slide acompaña un poco el gesto y, si el desliz es horizontal y alcanza,
+  // pasa al anterior o al siguiente con el mismo fundido (el vecino nunca se ve al costado).
+  var UMBRAL = 40; // px de desliz horizontal para cambiar de slide
+  var toque = null;
+  function soltarArrastre() {
+    raiz.classList.remove('is-arrastrando');
+    if (slides[actual]) slides[actual].style.transform = '';
+  }
+  pista.addEventListener('touchstart', function (e) {
+    if (e.touches.length !== 1 || slides.length < 2) { toque = null; return; }
+    toque = { x: e.touches[0].clientX, y: e.touches[0].clientY, dx: 0, horizontal: null };
   }, { passive: true });
+  pista.addEventListener('touchmove', function (e) {
+    if (!toque) return;
+    var dx = e.touches[0].clientX - toque.x;
+    var dy = e.touches[0].clientY - toque.y;
+    if (toque.horizontal === null && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) toque.horizontal = Math.abs(dx) > Math.abs(dy);
+    if (!toque.horizontal) return;
+    toque.dx = dx;
+    if (reducido()) return;
+    raiz.classList.add('is-arrastrando');
+    // Corrimiento chico (menor que el margen interno del slide): da respuesta al dedo sin recortar nada.
+    var corrido = Math.max(-10, Math.min(10, dx * 0.15));
+    slides[actual].style.transform = 'translateX(' + corrido + 'px)';
+  }, { passive: true });
+  function finToque() {
+    var t = toque;
+    toque = null;
+    var cambia = t && t.horizontal && Math.abs(t.dx) >= UMBRAL;
+    if (cambia && slides[actual]) {
+      // El que sale vuelve a su lugar al instante (sin animar), así no queda corrido debajo del que entra.
+      slides[actual].style.transform = '';
+      void pista.offsetWidth;
+    }
+    soltarArrastre();
+    if (cambia) ir(actual + (t.dx < 0 ? 1 : -1));
+  }
+  pista.addEventListener('touchend', finToque, { passive: true });
+  pista.addEventListener('touchcancel', function () { toque = null; soltarArrastre(); }, { passive: true });
+  // Desliz horizontal de touchpad (dos dedos): un cambio por gesto.
+  var rueda = 0, tRueda = null, ruedaBloqueada = false;
+  pista.addEventListener('wheel', function (e) {
+    if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+    e.preventDefault();
+    clearTimeout(tRueda);
+    tRueda = setTimeout(function () { rueda = 0; ruedaBloqueada = false; }, 250);
+    if (ruedaBloqueada) return;
+    rueda += e.deltaX;
+    if (Math.abs(rueda) >= 60) { ruedaBloqueada = true; ir(actual + (rueda > 0 ? 1 : -1)); rueda = 0; }
+  }, { passive: false });
   pista.addEventListener('keydown', function (e) {
     if (e.key === 'ArrowLeft') { e.preventDefault(); ir(actual - 1); }
     if (e.key === 'ArrowRight') { e.preventDefault(); ir(actual + 1); }
@@ -215,12 +253,6 @@
   });
   var cambioMq = function () { pintarPausa(); actualizar(); };
   if (mq.addEventListener) mq.addEventListener('change', cambioMq); else if (mq.addListener) mq.addListener(cambioMq);
-  // Al cambiar el ancho, se reacomoda en el slide actual.
-  var tResize;
-  window.addEventListener('resize', function () {
-    clearTimeout(tResize);
-    tResize = setTimeout(function () { pista.scrollTo({ left: actual * ancho(), behavior: 'auto' }); }, 120);
-  });
 
   // ---------- Accesos: cantidad por sección ----------
   function cantidades() {

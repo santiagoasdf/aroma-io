@@ -220,8 +220,7 @@
         estado.seccion = s.id;
         aplicar();
         guardarHash();
-        var destino = $('catalogo');
-        var top = destino.getBoundingClientRect().top + window.scrollY - document.querySelector('.barra').offsetHeight - 8;
+        var top = topCatalogo();
         if (window.scrollY > top) window.scrollTo({ top: top, behavior: 'auto' });
       });
       li.appendChild(b);
@@ -376,6 +375,36 @@
     document.dispatchEvent(new CustomEvent('aroma:vista', { detail: { vista: v } }));
   }
   A.vista = function () { return vistaActual; };
+  // Posición de scroll para mostrar el catálogo bajo la barra fija. Si con esa posición quedaría
+  // asomando una franja del encabezado (la barra todavía sin pegarse arriba), se baja hasta dejar
+  // el encabezado entero fuera de vista, con la barra pegada arriba.
+  function finCabecera() {
+    var cab = document.querySelector('.cabecera');
+    return cab.offsetTop + cab.offsetHeight;
+  }
+  function topCatalogo() {
+    var top = $('catalogo').getBoundingClientRect().top + window.scrollY - document.querySelector('.barra').offsetHeight - 8;
+    var fin = finCabecera();
+    if (top > 0 && top < fin) top = fin;
+    return Math.max(0, top);
+  }
+  // Al abrir la URL con #catalogo el navegador salta solo al ancla, a veces antes de que carguen las
+  // tipografías (con el encabezado más alto) y dejando la franja. Mientras la persona no haya
+  // scrolleado, se reacomoda en la posición correcta cuando terminan de cargar.
+  var scrolleoPropio = false;
+  ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (ev) {
+    window.addEventListener(ev, function () { scrolleoPropio = true; }, { once: true, passive: true });
+  });
+  function corregirFranja() {
+    if (scrolleoPropio || vistaActual !== 'catalogo' || window.scrollY <= 0) return;
+    window.scrollTo({ top: topCatalogo(), behavior: 'instant' });
+  }
+  window.addEventListener('load', function () {
+    corregirFranja();
+    // Desde acá los saltos a anclas vuelven a ser suaves.
+    requestAnimationFrame(function () { document.documentElement.classList.remove('salto-inicial'); });
+  });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(corregirFranja);
   function alCambiarHash() {
     var r = leerHash();
     var antes = vistaActual;
@@ -383,8 +412,7 @@
     if (r.vista === 'catalogo') {
       if (A.listo) { estado.seccion = r.seccion; aplicar(); }
       var destino = $('catalogo');
-      var top = destino.getBoundingClientRect().top + window.scrollY - document.querySelector('.barra').offsetHeight - 8;
-      window.scrollTo({ top: Math.max(0, top), behavior: 'instant' });
+      window.scrollTo({ top: topCatalogo(), behavior: 'instant' });
       if (antes !== 'catalogo') destino.focus({ preventScroll: true });
     } else {
       window.scrollTo({ top: 0, behavior: 'instant' });
@@ -443,6 +471,7 @@
       aplicar();
       A.listo = true;
       document.dispatchEvent(new CustomEvent('aroma:listo'));
+      corregirFranja();
     })
     .catch(function (e) {
       $('secciones-catalogo').innerHTML = '<p class="cargando">No se pudieron cargar los productos. Abrí el sitio desde un servidor (por ejemplo <code>python3 -m http.server</code>) en vez de abrir el archivo directamente.</p>';
