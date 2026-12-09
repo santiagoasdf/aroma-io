@@ -3,23 +3,23 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Aroma.io · Lista de precios de perfumes</title>
-  <meta name="description" content="Aroma.io: lista de precios de perfumes originales.">
+  <title>Aroma.io · Tienda de perfumes</title>
+  <meta name="description" content="Aroma.io: perfumes con precios en pesos. Elegí, agregá al carrito y mandá tu pedido por WhatsApp.">
   <meta name="application-name" content="Aroma.io">
   <meta name="apple-mobile-web-app-title" content="Aroma.io">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Aroma.io">
   <meta property="og:locale" content="es_AR">
-  <meta property="og:title" content="Aroma.io · Lista de precios de perfumes">
-  <meta property="og:description" content="Perfumes originales: Carolina Herrera, Rabanne, Jean Paul Gaultier, Nina Ricci, árabes y Victoria's Secret.">
+  <meta property="og:title" content="Aroma.io · Tienda de perfumes">
+  <meta property="og:description" content="Perfumes: Carolina Herrera, Rabanne, Jean Paul Gaultier, Nina Ricci, árabes y Victoria's Secret.">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Aroma.io · Lista de precios de perfumes">
+  <meta name="twitter:title" content="Aroma.io · Tienda de perfumes">
   <meta name="robots" content="noindex, nofollow, noarchive">
   <meta name="theme-color" content="#1e3a2c">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-  <link rel="preload" href="assets/fonts/playfair.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin>
   <script>
     /* Tema opcional: ?tema=b o ?tema=c (por defecto, el tema A). Se aplica antes de pintar. */
     (function () {
@@ -29,6 +29,9 @@
       var colores = { a: '#1e3a2c', b: '#16120f', c: '#4a2236' };
       var meta = document.querySelector('meta[name="theme-color"]');
       if (meta) meta.setAttribute('content', colores[t]);
+      /* Vista: sin hash (o #inicio) se ve la home; #catalogo, #todo o una sección (#mujer, #hombre…) abren el catálogo. */
+      var h = location.hash.replace(/^#/, '');
+      document.documentElement.setAttribute('data-vista', (!h || h === 'inicio') ? 'inicio' : 'catalogo');
     })();
   </script>
   <link rel="stylesheet" href="css/styles.css">
@@ -41,7 +44,7 @@
 </script>
 </head>
 <body>
-  <a class="saltar" href="#listas">Ir a los precios</a>
+  <a class="saltar" href="#catalogo">Ir al contenido</a>
   <div id="aviso-borrador" class="aviso" hidden></div>
 
   <header class="cabecera">
@@ -59,30 +62,198 @@
         </svg>
       </a>
       <div class="cabecera__titulo">
-        <h1><span class="cabecera__mes">Lista de precios</span> <span class="cabecera__que">de perfumes originales</span></h1>
-        <p class="cabecera__sub">Precios en pesos argentinos.</p>
+        <h1><span class="cabecera__mes">Tienda</span> <span class="cabecera__que">de perfumes</span></h1>
+        <p class="cabecera__sub">Precios en pesos argentinos. Elegí tus perfumes, agregalos al carrito y mandanos el pedido por WhatsApp.</p>
       </div>
     </div>
   </header>
 
-  <div class="cuerpo">
-    <nav id="indice" class="indice" aria-label="Índice de listas">
-      <p class="indice__titulo" id="indice-t">Listas</p>
-      <ul id="tabs-lista" class="indice__lista" aria-labelledby="indice-t"></ul>
-    </nav>
+  <nav class="barra" aria-label="Secciones de la tienda">
+    <div class="barra__in">
+      <ul id="secciones" class="secciones"></ul>
+      <div id="barra-acciones" class="barra__acciones"></div>
+    </div>
+  </nav>
 
-    <main id="listas" class="listas" tabindex="-1">
-      <p class="cargando">Cargando precios…</p>
+  <main id="inicio" class="inicio" tabindex="-1" aria-label="Inicio">
+    <section class="vitrina" aria-labelledby="vitrina-t">
+      <div class="vitrina__cabeza">
+        <h2 id="vitrina-t" class="inicio__titulo">En vitrina</h2>
+        <a class="vitrina__todo" href="#catalogo">Ver todo el catálogo</a>
+      </div>
+      <div id="carrusel" class="carrusel" role="region" aria-roledescription="carrusel" aria-label="Perfumes en vitrina">
+        <div class="carrusel__pista" id="carrusel-pista" aria-live="off"></div>
+        <div class="carrusel__controles">
+          <button class="carrusel__btn carrusel__btn--prev" type="button" aria-controls="carrusel-pista" aria-label="Perfume anterior">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="m14.5 5-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="carrusel__puntos" id="carrusel-puntos"></div>
+          <button class="carrusel__btn carrusel__btn--next" type="button" aria-controls="carrusel-pista" aria-label="Perfume siguiente">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="m9.5 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button class="carrusel__btn carrusel__pausa" type="button" aria-controls="carrusel-pista" aria-label="Pausar el pase automático" hidden>
+            <svg class="carrusel__ico-pausa" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+            <svg class="carrusel__ico-play" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="accesos" aria-labelledby="accesos-t">
+      <h2 id="accesos-t" class="inicio__titulo">Elegí por sección</h2>
+      <ul class="accesos__lista">
+        <li><a class="acceso" href="#mujer">
+          <span class="acceso__txt"><span class="acceso__nombre">Mujer</span><span class="acceso__sub">Perfumes de diseñador</span><span class="acceso__cant" data-cant="mujer"></span></span>
+          <img class="acceso__foto" src="assets/img/productos/rabanne-olympea-edp/1.jpg" alt="" width="900" height="900" loading="lazy" decoding="async">
+        </a></li>
+        <li><a class="acceso" href="#hombre">
+          <span class="acceso__txt"><span class="acceso__nombre">Hombre</span><span class="acceso__sub">Perfumes de diseñador</span><span class="acceso__cant" data-cant="hombre"></span></span>
+          <img class="acceso__foto" src="assets/img/productos/rabanne-1-million-edt/1.jpg" alt="" width="600" height="600" loading="lazy" decoding="async">
+        </a></li>
+        <li><a class="acceso" href="#arabes">
+          <span class="acceso__txt"><span class="acceso__nombre">Árabes</span><span class="acceso__sub">Perfumería árabe</span><span class="acceso__cant" data-cant="arabes"></span></span>
+          <img class="acceso__foto" src="assets/img/productos/lattafa-asad-bourbon/5.jpg" alt="" width="900" height="900" loading="lazy" decoding="async">
+        </a></li>
+        <li><a class="acceso" href="#bodymist">
+          <span class="acceso__txt"><span class="acceso__nombre">Body mists</span><span class="acceso__sub">Victoria's Secret</span><span class="acceso__cant" data-cant="bodymist"></span></span>
+          <img class="acceso__foto" src="assets/img/productos/vs-love-spell/2.jpg" alt="" width="800" height="800" loading="lazy" decoding="async">
+        </a></li>
+      </ul>
+    </section>
+
+    <section class="comprar" aria-labelledby="comprar-t">
+      <div class="comprar__txt">
+        <h2 id="comprar-t" class="inicio__titulo">¿Ya sabés cuál querés?</h2>
+        <p>Escribinos y coordinamos el envío por WhatsApp.</p>
+      </div>
+      <div class="comprar__acciones">
+        <a id="inicio-wa" class="btn btn--wa btn--grande" href="#" target="_blank" rel="noopener">
+          <svg class="icono-wa" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.23 8.23 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24s8.24 3.7 8.24 8.24-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.15.16-.29.18-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.13-.15.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28z"/></svg>
+          <span>Comprar por WhatsApp</span><span class="oculto"> (abre WhatsApp)</span>
+        </a>
+        <a class="btn btn--linea btn--grande" href="#catalogo">Ver todo el catálogo</a>
+      </div>
+    </section>
+  </main>
+
+  <div class="cuerpo">
+    <aside class="filtros" aria-label="Buscar y filtrar">
+      <div class="filtros__in">
+        <div class="buscar">
+          <label class="buscar__label" for="buscar">Buscar</label>
+          <div class="buscar__campo">
+            <svg class="buscar__icono" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <input id="buscar" type="search" placeholder="Nombre o marca" autocomplete="off" enterkeyhint="search">
+          </div>
+        </div>
+        <button id="filtros-toggle" class="filtros__toggle" type="button" aria-expanded="false" aria-controls="filtros-panel">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M4 7h10M18 7h2M4 17h4M12 17h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="7" r="2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="10" cy="17" r="2" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+          <span>Filtros</span><span id="filtros-cant" class="filtros__cant" hidden></span>
+        </button>
+        <div id="filtros-panel" class="filtros__panel">
+          <div class="campo">
+            <label for="f-marca">Marca</label>
+            <select id="f-marca"><option value="">Todas las marcas</option></select>
+          </div>
+          <div class="campo">
+            <label for="f-tamano">Tamaño</label>
+            <select id="f-tamano"><option value="">Todos los tamaños</option></select>
+          </div>
+          <div class="campo">
+            <label for="f-precio">Precio</label>
+            <select id="f-precio">
+              <option value="">Todos los precios</option>
+              <option value="0-50000">Hasta $ 50.000</option>
+              <option value="50001-100000">$ 50.001 a $ 100.000</option>
+              <option value="100001-150000">$ 100.001 a $ 150.000</option>
+              <option value="150001-">Más de $ 150.000</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="f-orden">Ordenar</label>
+            <select id="f-orden">
+              <option value="marca">Por marca</option>
+              <option value="precio-asc">Menor precio</option>
+              <option value="precio-desc">Mayor precio</option>
+            </select>
+          </div>
+          <button id="f-limpiar" class="btn-texto" type="button">Limpiar filtros</button>
+        </div>
+      </div>
+    </aside>
+
+    <main id="catalogo" class="catalogo" tabindex="-1">
+      <p id="resultado" class="resultado" aria-live="polite"></p>
+      <div id="secciones-catalogo">
+        <p class="cargando">Cargando productos…</p>
+      </div>
+      <div id="vacio" class="vacio" hidden>
+        <p class="vacio__titulo">No encontramos perfumes con esos filtros.</p>
+        <button class="btn btn--linea" type="button" data-limpiar>Limpiar filtros</button>
+      </div>
     </main>
   </div>
 
   <footer class="pie">
-    <p id="pie-nota"></p>
+    <p>Precios en pesos argentinos. Consultá disponibilidad por mensaje.</p>
+    <p>Coordinamos el envío por WhatsApp.</p>
     <p class="pie__chico">Los precios pueden cambiar sin previo aviso.</p>
     <p class="pie__chico">Este sitio usa herramientas de medición de uso (Microsoft Clarity).</p>
   </footer>
 
+  <dialog id="detalle" class="detalle" aria-labelledby="detalle-titulo">
+    <div class="detalle__marco">
+      <form method="dialog" class="detalle__barra">
+        <button class="detalle__cerrar" type="submit" aria-label="Cerrar detalle">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+        </button>
+      </form>
+      <div id="detalle-contenido" class="detalle__contenido"></div>
+    </div>
+  </dialog>
+
+  <dialog id="carrito" class="carrito" aria-labelledby="carrito-titulo">
+    <div class="carrito__marco">
+      <header class="carrito__cabecera">
+        <h2 id="carrito-titulo" class="carrito__titulo" tabindex="-1">Tu carrito <span id="carrito-cant" class="carrito__cant"></span></h2>
+        <form method="dialog">
+          <button class="detalle__cerrar" type="submit" aria-label="Cerrar carrito">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+          </button>
+        </form>
+      </header>
+      <div class="carrito__cuerpo">
+        <ul id="carrito-lista" class="carrito__lista"></ul>
+        <div id="carrito-vacio" class="carrito__vacio">
+          <p class="carrito__vacio-titulo">Tu carrito está vacío.</p>
+          <p>Elegí tus perfumes y tocá “Agregar”.</p>
+          <button id="carrito-seguir" class="btn btn--linea" type="button">Ver perfumes</button>
+        </div>
+      </div>
+      <footer id="carrito-pie" class="carrito__pie" hidden>
+        <p class="carrito__total"><span>Total</span> <strong id="carrito-total">$ 0</strong></p>
+        <p class="carrito__nota">Coordinamos el envío por WhatsApp.</p>
+        <a id="carrito-finalizar" class="btn btn--wa btn--grande" href="#" target="_blank" rel="noopener">
+          <svg class="icono-wa" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.04 2C6.58 2 2.130 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.23 8.23 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24s8.24 3.7 8.24 8.24-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.15.16-.29.18-.54.06-.25-.12-1.05-.39-1.990-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.13-.15.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.230 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28z"/></svg>
+          <span>Finalizar por WhatsApp</span><span class="oculto"> (abre WhatsApp con el pedido)</span>
+        </a>
+        <button id="carrito-vaciar" class="btn-texto carrito__vaciar" type="button">Vaciar carrito</button>
+      </footer>
+    </div>
+  </dialog>
+
+  <div id="barra-carrito" class="barra-carrito" hidden>
+    <button type="button" class="barra-carrito__btn" aria-haspopup="dialog">
+      <span class="barra-carrito__ver">Ver carrito</span>
+      <span class="barra-carrito__cant"></span>
+      <span class="barra-carrito__total"></span>
+    </button>
+  </div>
+
   <script src="js/config.js"></script>
-  <script src="js/app.js"></script>
+  <script src="js/tienda.js"></script>
+  <script src="js/modal.js"></script>
+  <script src="js/carrito.js"></script>
+  <script src="js/inicio.js"></script>
 </body>
 </html>

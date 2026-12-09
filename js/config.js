@@ -5,6 +5,8 @@
 // y los botones no van a funcionar.
 window.WHATSAPP_NUMERO = '5491157015906';
 
-// Texto del botón de compra y mensaje inicial. {producto} se reemplaza por "marca nombre tamaño".
-window.BOTON_TEXTO = 'Comprar ahora';
+// Mensaje para los productos sin precio ("Consultar"). {producto} se reemplaza por el título del producto.
 window.MENSAJE_WHATSAPP = 'Hola! Quiero consultar por el {producto}';
+
+// Primera línea del pedido que se arma desde el carrito.
+window.MENSAJE_PEDIDO = 'Hola! Quiero hacer este pedido:';
