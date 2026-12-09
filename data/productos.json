@@ -23,8 +23,7 @@
   "description": "Carolina Herrera - (clásico) Eau de Parfum 100ml. Original.\nEl clásico de Carolina Herrera: floral blanco elegante con jazmín y tuberosa. Atemporal, para todos los días.\nNuevo, en caja.",
   "images": [
    "img/carolina-herrera-clasico-edp/1.jpg",
-   "img/carolina-herrera-clasico-edp/2.jpg",
-   "img/carolina-herrera-clasico-edp/3.jpg"
+   "img/carolina-herrera-clasico-edp/2.jpg"
   ],
   "sizeMl": 100,
   "consultar": false
@@ -53,8 +52,7 @@
   "description": "Carolina Herrera - 212 VIP Eau de Parfum 80ml. Original.\nOriental vainillado, fiestero: maracuyá, ron, vainilla y almizcle.\nNuevo, en caja.",
   "images": [
    "img/carolina-herrera-212-vip-edp/1.jpg",
-   "img/carolina-herrera-212-vip-edp/2.jpg",
-   "img/carolina-herrera-212-vip-edp/3.jpg"
+   "img/carolina-herrera-212-vip-edp/2.jpg"
   ],
   "sizeMl": 80,
   "consultar": true
@@ -69,8 +67,7 @@
   "description": "Carolina Herrera - 212 NYC Eau de Toilette 100ml. Original.\nFloral fresco y limpio, liviano y versátil para el día.\nNuevo, en caja.",
   "images": [
    "img/carolina-herrera-212-edt/1.jpg",
-   "img/carolina-herrera-212-edt/2.jpg",
-   "img/carolina-herrera-212-edt/3.jpg"
+   "img/carolina-herrera-212-edt/2.jpg"
   ],
   "sizeMl": 100,
   "consultar": false
@@ -85,8 +82,7 @@
   "description": "Carolina Herrera - 212 VIP Rosé Eau de Parfum 80ml. Original.\nFrutal espumante: champagne rosé, durazno y maderas suaves. Alegre y femenino.\nNuevo, en caja.",
   "images": [
    "img/carolina-herrera-212-vip-rose-edp/1.jpg",
-   "img/carolina-herrera-212-vip-rose-edp/2.jpg",
-   "img/carolina-herrera-212-vip-rose-edp/3.jpg"
+   "img/carolina-herrera-212-vip-rose-edp/2.jpg"
   ],
   "sizeMl": 80,
   "consultar": false
@@ -101,8 +97,7 @@
   "description": "Jean Paul Gaultier - Classique Eau de Toilette 80ml. Original.\nFloral oriental icónico: azahar, rosa, vainilla y ámbar. Frasco busto clásico.\nNuevo, en caja.",
   "images": [
    "img/jean-paul-gaultier-classique-edt/1.jpg",
-   "img/jean-paul-gaultier-classique-edt/2.jpg",
-   "img/jean-paul-gaultier-classique-edt/3.jpg"
+   "img/jean-paul-gaultier-classique-edt/2.jpg"
   ],
   "sizeMl": 80,
   "consultar": false
@@ -131,8 +126,7 @@
   "description": "Nina Ricci - Nina Eau de Toilette 80ml. Original.\nFrutal dulce: manzana caramelizada, limón y praliné. La famosa manzanita roja.\nNuevo, en caja.",
   "images": [
    "img/nina-ricci-nina-edt/1.jpg",
-   "img/nina-ricci-nina-edt/2.jpg",
-   "img/nina-ricci-nina-edt/3.jpg"
+   "img/nina-ricci-nina-edt/2.jpg"
   ],
   "sizeMl": 80,
   "consultar": false
@@ -174,8 +168,7 @@
   "price": 174500,
   "description": "Nina Ricci - Nina Le Parfum Eau de Parfum 80ml. Original.\nVersión más intensa de Nina: frutal gourmand con manzana, almendra y vainilla.\nNuevo, en caja.",
   "images": [
-   "img/nina-ricci-nina-le-parfum-edp/1.jpg",
-   "img/nina-ricci-nina-le-parfum-edp/2.jpg"
+   "img/nina-ricci-nina-le-parfum-edp/1.jpg"
   ],
   "sizeMl": 80,
   "consultar": false
@@ -189,8 +182,7 @@
   "price": 164000,
   "description": "Nina Ricci - Nina Rouge Eau de Toilette 80ml. Original.\nManzana roja intensa: frutal floral con un toque amaderado. Más audaz que el Nina clásico.\nNuevo, en caja.",
   "images": [
-   "img/nina-ricci-nina-rouge-edt/1.jpg",
-   "img/nina-ricci-nina-rouge-edt/2.jpg"
+   "img/nina-ricci-nina-rouge-edt/1.jpg"
   ],
   "sizeMl": 80,
   "consultar": false
@@ -220,7 +212,6 @@
   "description": "Rabanne - Fame Eau de Parfum 80ml. Original.\nFloral amaderado: mango, jazmín e incienso. Frasco robot icónico, recargable.\nNuevo, en caja.",
   "images": [
    "img/rabanne-fame-edp/1.jpg",
-   "img/rabanne-fame-edp/2.jpg",
    "img/rabanne-fame-edp/3.jpg"
   ],
   "sizeMl": 80,
@@ -251,8 +242,7 @@
   "description": "Rabanne - Olympéa Solar Intense Eau de Parfum 80ml. Original.\nÁmbar solar y floral cálido con vainilla salada. Envolvente y luminoso.\nNuevo, en caja.",
   "images": [
    "img/rabanne-olympea-solar-intense-edp/1.jpg",
-   "img/rabanne-olympea-solar-intense-edp/2.jpg",
-   "img/rabanne-olympea-solar-intense-edp/3.jpg"
+   "img/rabanne-olympea-solar-intense-edp/2.jpg"
   ],
   "sizeMl": 80,
   "consultar": false
@@ -280,8 +270,7 @@
   "price": 159000,
   "description": "Carolina Herrera - Good Girl Suprême Eau de Parfum 80ml. Original.\nFloral oriental: jazmín, tuberosa, haba tonka y frutos rojos. Stiletto negro con brillos.\nNuevo, en caja.",
   "images": [
-   "img/carolina-herrera-good-girl-supreme-edp/1.jpg",
-   "img/carolina-herrera-good-girl-supreme-edp/2.jpg"
+   "img/carolina-herrera-good-girl-supreme-edp/1.jpg"
   ],
   "sizeMl": 80,
   "consultar": false
@@ -310,8 +299,7 @@
   "description": "Carolina Herrera - Bad Boy Cobalt Elixir Eau de Parfum 100ml. Original.\nVersión elixir del Bad Boy Cobalt: amaderado especiado intenso con lavanda y maderas.\nNuevo, en caja.",
   "images": [
    "img/carolina-herrera-bad-boy-cobalt-elixir/1.jpg",
-   "img/carolina-herrera-bad-boy-cobalt-elixir/2.jpg",
-   "img/carolina-herrera-bad-boy-cobalt-elixir/3.jpg"
+   "img/carolina-herrera-bad-boy-cobalt-elixir/2.jpg"
   ],
   "sizeMl": 100,
   "consultar": false
@@ -326,8 +314,7 @@
   "description": "Carolina Herrera - Bad Boy Cobalt Eau de Parfum 100ml. Original.\nAmaderado aromático fresco con pimienta y lavanda. Frasco rayo azul.\nNuevo, en caja.",
   "images": [
    "img/carolina-herrera-bad-boy-cobalt-edp/1.jpg",
-   "img/carolina-herrera-bad-boy-cobalt-edp/2.jpg",
-   "img/carolina-herrera-bad-boy-cobalt-edp/3.jpg"
+   "img/carolina-herrera-bad-boy-cobalt-edp/2.jpg"
   ],
   "sizeMl": 100,
   "consultar": false
@@ -341,8 +328,7 @@
   "price": 170000,
   "description": "Carolina Herrera - Bad Boy Le Parfum Eau de Parfum 100ml. Original.\nLa versión más profunda de Bad Boy: amaderado, cálido y especiado.\nNuevo, en caja.",
   "images": [
-   "img/carolina-herrera-bad-boy-le-parfum/1.jpg",
-   "img/carolina-herrera-bad-boy-le-parfum/2.jpg"
+   "img/carolina-herrera-bad-boy-le-parfum/1.jpg"
   ],
   "sizeMl": 100,
   "consultar": false
@@ -356,8 +342,7 @@
   "price": 166800,
   "description": "Carolina Herrera - CH Men Pasión Eau de Toilette 100ml. Original.\nAmaderado oriental cálido con notas de cuero y especias. Frasco con hebilla.\nNuevo, en caja.",
   "images": [
-   "img/carolina-herrera-ch-men-pasion-edt/1.jpg",
-   "img/carolina-herrera-ch-men-pasion-edt/2.jpg"
+   "img/carolina-herrera-ch-men-pasion-edt/1.jpg"
   ],
   "sizeMl": 100,
   "consultar": false
@@ -414,8 +399,7 @@
   "description": "Rabanne - 1 Million Eau de Toilette 100ml. Original.\nEspeciado cuero amaderado: canela, mandarina y cuero. El lingote dorado clásico.\nNuevo, en caja.",
   "images": [
    "img/rabanne-1-million-edt/1.jpg",
-   "img/rabanne-1-million-edt/2.jpg",
-   "img/rabanne-1-million-edt/3.jpg"
+   "img/rabanne-1-million-edt/2.jpg"
   ],
   "sizeMl": 100,
   "consultar": false
@@ -430,8 +414,7 @@
   "description": "Rabanne - Paco Pour Homme Eau de Toilette 100ml. Original.\nEl clásico fougère verde: romero, lavanda y musgo. Fresco y masculino.\nNuevo, en caja.",
   "images": [
    "img/paco-rabanne-pour-homme-edt/1.jpg",
-   "img/paco-rabanne-pour-homme-edt/2.jpg",
-   "img/paco-rabanne-pour-homme-edt/3.jpg"
+   "img/paco-rabanne-pour-homme-edt/2.jpg"
   ],
   "sizeMl": 100,
   "consultar": false
@@ -445,8 +428,7 @@
   "price": 200900,
   "description": "Rabanne - Phantom Intense Eau de Parfum 100ml. Original.\nVersión intensa de Phantom: lavanda cálida y vainilla. Frasco robot azul.\nNuevo, en caja.",
   "images": [
-   "img/rabanne-phantom-intense-edp/1.jpg",
-   "img/rabanne-phantom-intense-edp/2.jpg"
+   "img/rabanne-phantom-intense-edp/1.jpg"
   ],
   "sizeMl": 100,
   "consultar": false
@@ -460,8 +442,7 @@
   "price": 190500,
   "description": "Rabanne - Invictus Platinum Eau de Parfum 100ml. Original.\nAmaderado fresco y aromático con absenta y pachulí. Más elegante que el Invictus clásico.\nNuevo, en caja.",
   "images": [
-   "img/rabanne-invictus-platinum-edp/1.jpg",
-   "img/rabanne-invictus-platinum-edp/2.jpg"
+   "img/rabanne-invictus-platinum-edp/1.jpg"
   ],
   "sizeMl": 100,
   "consultar": false
@@ -476,8 +457,7 @@
   "description": "Rabanne - Invictus Victory Elixir Parfum 100ml. Original.\nIntenso y ambarado: incienso, vainilla y haba tonka. Muy buena duración.\nNuevo, en caja.",
   "images": [
    "img/rabanne-invictus-victory-elixir/1.jpg",
-   "img/rabanne-invictus-victory-elixir/2.jpg",
-   "img/rabanne-invictus-victory-elixir/3.jpg"
+   "img/rabanne-invictus-victory-elixir/2.jpg"
   ],
   "sizeMl": 100,
   "consultar": false
@@ -492,8 +472,7 @@
   "description": "Rabanne - Invictus Eau de Toilette 100ml. Original.\nFresco amaderado marino con pomelo y laurel. Versátil, ideal para el día.\nNuevo, en caja.",
   "images": [
    "img/rabanne-invictus-edt/1.jpg",
-   "img/rabanne-invictus-edt/2.jpg",
-   "img/rabanne-invictus-edt/3.jpg"
+   "img/rabanne-invictus-edt/2.jpg"
   ],
   "sizeMl": 100,
   "consultar": true
@@ -507,8 +486,7 @@
   "price": 252500,
   "description": "Rabanne - Million Gold for Her Eau de Parfum 90ml. Original.\nFloral intenso y luminoso con rosa y jazmín. Frasco dorado facetado.\nNuevo, en caja.",
   "images": [
-   "img/rabanne-million-gold-edp/1.jpg",
-   "img/rabanne-million-gold-edp/2.jpg"
+   "img/rabanne-million-gold-edp/1.jpg"
   ],
   "sizeMl": 90,
   "consultar": false
@@ -523,8 +501,7 @@
   "description": "Rabanne - Olympéa Flora Eau de Parfum 80ml. Original.\nFloral intenso: rosa, gardenia y vainilla salada. Femenino y moderno.\nNuevo, en caja.",
   "images": [
    "img/rabanne-olympea-flora-edp/1.jpg",
-   "img/rabanne-olympea-flora-edp/2.jpg",
-   "img/rabanne-olympea-flora-edp/3.jpg"
+   "img/rabanne-olympea-flora-edp/2.jpg"
   ],
   "sizeMl": 80,
   "consultar": false
@@ -539,8 +516,7 @@
   "description": "Rabanne - Olympéa Parfum Parfum 80ml. Original.\nLa versión más intensa de Olympéa: ámbar, vainilla salada y flores. Frasco negro.\nNuevo, en caja.",
   "images": [
    "img/rabanne-olympea-parfum/1.jpg",
-   "img/rabanne-olympea-parfum/2.jpg",
-   "img/rabanne-olympea-parfum/3.jpg"
+   "img/rabanne-olympea-parfum/2.jpg"
   ],
   "sizeMl": 80,
   "consultar": false
@@ -569,8 +545,7 @@
   "description": "Rabanne - Olympéa Eau de Parfum 80ml. Original.\nOriental floral: vainilla salada, jazmín de agua y mandarina verde.\nNuevo, en caja.",
   "images": [
    "img/rabanne-olympea-edp/1.jpg",
-   "img/rabanne-olympea-edp/2.jpg",
-   "img/rabanne-olympea-edp/3.jpg"
+   "img/rabanne-olympea-edp/2.jpg"
   ],
   "sizeMl": 80,
   "consultar": false
@@ -584,8 +559,7 @@
   "price": null,
   "description": "Rabanne - Lady Million Empire Eau de Parfum 80ml. Original.\nGourmand frutal con pistacho y frutas rojas. Frasco diamante rosa.\nNuevo, en caja.",
   "images": [
-   "img/rabanne-lady-million-empire-edp/1.jpg",
-   "img/rabanne-lady-million-empire-edp/2.jpg"
+   "img/rabanne-lady-million-empire-edp/1.jpg"
   ],
   "sizeMl": 80,
   "consultar": true
@@ -599,8 +573,7 @@
   "price": 184500,
   "description": "Rabanne - Lady Million Royal Eau de Parfum 80ml. Original.\nFloral frutal luminoso, versión edición Royal del Lady Million.\nNuevo, en caja.",
   "images": [
-   "img/rabanne-lady-million-royal-edp/1.jpg",
-   "img/rabanne-lady-million-royal-edp/2.jpg"
+   "img/rabanne-lady-million-royal-edp/1.jpg"
   ],
   "sizeMl": 80,
   "consultar": false
@@ -615,8 +588,7 @@
   "description": "Rabanne - Lady Million Eau de Parfum 80ml. Original.\nFloral amaderado con miel, jazmín y pachulí. El diamante dorado clásico.\nNuevo, en caja.",
   "images": [
    "img/rabanne-lady-million-edp/1.jpg",
-   "img/rabanne-lady-million-edp/2.jpg",
-   "img/rabanne-lady-million-edp/3.jpg"
+   "img/rabanne-lady-million-edp/2.jpg"
   ],
   "sizeMl": 80,
   "consultar": false
